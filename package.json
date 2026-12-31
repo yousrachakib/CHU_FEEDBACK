@@ -1,0 +1,23 @@
+{
+  "name": "um6p-avis",
+  "private": true,
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run migrate -w server",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "check-types": "npm run check-types -w server && npm run check-types -w web",
+    "seed:dev": "npm run seed:dev -w server",
+    "test": "npm test -w server",
+    "build": "npm run build -w web",
+    "start": "npm start -w server"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

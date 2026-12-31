@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avis Google – UM6P Hospitals</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+    <script>
+
+      try {
+        var t = localStorage.getItem("avis-theme");
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+        if (location.pathname.replace(/\/$/, "") === "/contact") t = "light";
+        document.documentElement.classList.add(t);
+
+        var l = localStorage.getItem("avis-lang");
+        if (l === "en" || l === "ar") {
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+          document.title = l === "ar" ? "مراجعات Google – UM6P Hospitals" : "Google reviews – UM6P Hospitals";
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
